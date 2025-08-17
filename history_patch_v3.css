@@ -1,0 +1,136 @@
+
+/* history_patch_v3.css — centered overlay + customizable typography using Averta Black */
+@font-face{
+  font-family: 'AvertaBlack';
+  src: url('Averta Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Controls (edit values here) ---------- */
+:root{
+  /* panel layout */
+  --hist-panel-maxw: 820px;      /* max width of the panel */
+  --hist-panel-pad-h: 16px;      /* horizontal padding inside content */
+  --hist-panel-z: 10050;         /* z-index */
+
+  /* type scale */
+  --hist-font-family: 'AvertaBlack', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --hist-time-size: 20px;        /* "DURASI / 00:10" line */
+  --hist-players-size: 22px;     /* "PLAYER 1 - PLAYER 2 vs ..." line */
+  --hist-points-size: 18px;      /* "POIN : a-b" line */
+
+  /* spacing */
+  --hist-line: 1.25;             /* line-height multiplier */
+  --hist-gap: 10px;              /* gap between lines (time/players/poin) */
+  --hist-letter: 0.4px;          /* general letter-spacing */
+  --hist-title-size: 26px;       /* optional MATCH HISTORY title size if present */
+  --hist-title-margin: 10px;     /* margin-bottom of title */
+}
+
+/* ---------- Overlay positioning ---------- */
+#historyOverlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--hist-panel-z);
+}
+#historyOverlay.show { display: flex; }
+
+/* ---------- Panel box ---------- */
+#historyOverlay .history-panel{
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin: 0 auto !important;
+  max-width: var(--hist-panel-maxw);
+  width: min(88vw, var(--hist-panel-maxw));
+  font-family: var(--hist-font-family) !important;
+  line-height: var(--hist-line);
+  letter-spacing: var(--hist-letter);
+}
+
+/* apply font to all inner elements to avoid cascade issues */
+#historyOverlay .history-panel *{
+  font-family: var(--hist-font-family) !important;
+  line-height: var(--hist-line);
+  letter-spacing: var(--hist-letter);
+}
+
+/* ---------- Title & header (if present) ---------- */
+#historyOverlay .history-title{
+  font-size: var(--hist-title-size);
+  margin-bottom: var(--hist-title-margin);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+#historyOverlay .history-head{
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  gap: 8px;
+  margin: 4px 0 8px 0;
+  padding: 0 var(--hist-panel-pad-h);
+  font-weight: 900;
+}
+
+/* ---------- Content list ---------- */
+#historyOverlay .history-content{
+  padding-inline: var(--hist-panel-pad-h);
+  text-align: center;
+}
+#historyOverlay .history-content .time{
+  font-size: var(--hist-time-size);
+  font-weight: 900;
+  margin-bottom: var(--hist-gap);
+}
+#historyOverlay .history-content .players{
+  font-size: var(--hist-players-size);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: var(--hist-gap);
+}
+#historyOverlay .history-content .pts{
+  font-size: var(--hist-points-size);
+  font-weight: 900;
+  margin-bottom: calc(var(--hist-gap) * 1.2);
+}
+
+/* ---------- Buttons row ---------- */
+#historyOverlay .history-actions,
+#historyOverlay .history-actions button{
+  font-weight: 900;
+}
+
+/* Minimal base to keep the original behavior: */
+#historyOverlay .history-panel .pts{ /* kept for compatibility */ }
+
+/* =========================
+   GAP teks "SET" ke box
+   ========================= */
+:root {
+  --set-title-gap: -5px;   /* ubah angka ini: 0–10px biasanya pas */
+}
+
+/* Coba beberapa selector umum pada layout-mu.
+   Yang cocok akan override jarak antar elemen. */
+#setTitle,
+.set-title,
+#panelSet .title,
+.set-box .title,
+.title-set {
+  margin-bottom: var(--set-title-gap) !important;
+}
+
+/* Pastikan box-nya tidak menambah jarak dari atas */
+#setBox,
+.set-box,
+#panelSet .box {
+  margin-top: 0 !important;
+}
+/* hanya untuk box SET */
+.setb-center { --setbox-gap: 0px; }   /* makin kecil = makin dekat */
+

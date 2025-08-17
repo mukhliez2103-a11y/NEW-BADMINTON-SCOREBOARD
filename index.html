@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cijeruk Badminton Scoreboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="set_box_overlay_module.js"></script>
+  <script src="timer_overlay_module.js"></script>
+  <link rel="stylesheet" href="history_patch_v3.css">
+  <script src="history_patch_v3.js"></script>
+  <link rel="stylesheet" href="set_box_gap.css">
+</head>
+<body>
+  <div class="bg"></div>
+
+  <!-- Header -->
+  <header class="header-bar">
+    <img id="logoLeft" class="logo" alt="Logo kiri" src="logo-left.svg">
+    <div class="titles">
+      <h1 id="titleText">CIJERUK</h1>
+      <h2 id="subtitleText">BADMINTON TOURNAMENT</h2>
+    </div>
+    <img id="logoRight" class="logo" alt="Logo kanan" src="logo-right.svg">
+  </header>
+
+  <!-- Scoreboard -->
+  <main class="board">
+    <!-- Left Card -->
+    <section class="score-card" data-side="left">
+      <img class="board-img" src="PAPAN SKOR.png" alt="Score panel">
+      <div class="label team" id="teamA">TEAM A</div>
+      <div class="label players" id="playersA">PLAYER 1 - PLAYER 2</div>
+      <button class="score" id="scoreA" aria-label="Tambah skor kiri">0</button>
+      <button class="minus btn-minus" data-side="a" aria-label="Kurangi skor kiri">-1</button>
+    </section>
+
+    <!-- Right Card -->
+    <section class="score-card" data-side="right">
+      <img class="board-img" src="PAPAN SKOR.png" alt="Score panel">
+      <div class="label team" id="teamB">TEAM B</div>
+      <div class="label players" id="playersB">PLAYER 3 - PLAYER 4</div>
+      <button class="score" id="scoreB" aria-label="Tambah skor kanan">0</button>
+      <button class="minus btn-minus" data-side="b" aria-label="Kurangi skor kanan">-1</button>
+    </section>
+  </main>
+
+  <!-- Settings -->
+  <button id="btnSettings" class="btn-settings" title="Pengaturan">⚙️</button>
+  <aside id="settingsPanel" class="panel hidden">
+    <div class="panel-header">
+      <h3>Pengaturan</h3>
+      <button id="closePanel" class="close">✕</button>
+    </div>
+
+    <div class="group">
+      <label>Judul</label>
+      <input id="inpTitle" type="text" value="CIJERUK">
+      <div class="row"><label>Ukuran</label><input id="inpTitleSize" type="range" min="28" max="120" value="72"><span id="lblTitleSize">72px</span></div>
+      <div class="row"><label>Warna</label><input id="inpTitleColor" type="color" value="#ffffff"></div>
+    </div>
+
+    <div class="group">
+      <label>Subjudul</label>
+      <input id="inpSubtitle" type="text" value="BADMINTON TOURNAMENT">
+      <div class="row"><label>Ukuran</label><input id="inpSubSize" type="range" min="16" max="80" value="40"><span id="lblSubSize">40px</span></div>
+      <div class="row"><label>Warna</label><input id="inpSubColor" type="color" value="#ffffff"></div>
+    </div>
+
+    <div class="group">
+      <label>Team & Player</label>
+      <input id="inpTeamA" type="text" value="TEAM A" placeholder="Nama Team A">
+      <input id="inpPlayersA" type="text" value="PLAYER 1 - PLAYER 2" placeholder="Nama Player A">
+      <input id="inpTeamB" type="text" value="TEAM B" placeholder="Nama Team B">
+      <input id="inpPlayersB" type="text" value="PLAYER 3 - PLAYER 4" placeholder="Nama Player B">
+      <div class="row"><label>Warna Team</label><input id="inpTeamColor" type="color" value="#ffffff"></div>
+      <div class="row"><label>Warna Player</label><input id="inpPlayerColor" type="color" value="#ffffff"></div>
+      <div class="row"><label>Posisi Team (top %)</label><input id="inpTeamTop" type="range" min="0" max="20" step="0.1" value="4.3"><span id="lblTeamTop">4.3%</span></div>
+      <div class="row"><label>Posisi Player (top %)</label><input id="inpPlayerTop" type="range" min="0" max="20" step="0.1" value="11.2"><span id="lblPlayerTop">11.2%</span></div>
+
+    </div>
+
+    <div class="group">
+      <label>Logo</label>
+      <div class="row"><label>Logo kiri</label><input id="inpLogoLeft" type="file" accept="image/*"></div>
+      <div class="row"><label>Logo kanan</label><input id="inpLogoRight" type="file" accept="image/*"></div>
+      <div class="row"><label>Ukuran logo</label><input id="inpLogoSize" type="range" min="40" max="220" value="96"><span id="lblLogoSize">96px</span></div>
+    </div>
+
+    <div class="group">
+      <label>Skor</label>
+      <div class="row"><label>Target (opsional)</label><input id="inpTarget" type="number" min="1" value="30" style="width:90px"></div>
+      <div class="row">
+        <button id="btnReset" class="btn outline">Reset skor</button>
+        <button id="btnSwap" class="btn outline">Tukar sisi</button>
+      </div>
+      <small>Tips: Klik angka untuk +1. Tahan Alt saat klik untuk -1.</small>
+    </div>
+
+    
+  
+    <div class="group">
+      <label>Ukuran & Jarak Box</label>
+      <div class="row"><label>Lebar Box (px)</label><input id="inpBoxWidth" type="range" min="400" max="800" value="600"><span id="lblBoxWidth">600px</span></div>
+      <div class="row"><label>Gap Antar Box (px)</label><input id="inpBoxGap" type="range" min="20" max="300" value="80"><span id="lblBoxGap">80px</span></div>
+      <div class="row"><label>Vertical Offset (px)</label><input id="inpVerticalOffset" type="range" min="-200" max="200" value="0"><span id="lblVerticalOffset">0px</span></div>
+    </div>
+
+  <div class="group">
+      <button id="btnSave" class="btn">Simpan ke browser</button>
+      <button id="btnClear" class="btn outline">Hapus simpanan</button>
+    </div>
+</aside>
+
+  
+  <!-- Winner Overlay -->
+  <div id="winnerOverlay" class="winner hidden" aria-hidden="true">
+    <div class="winner-backdrop"></div>
+    <div class="winner-box">
+      <img src="WINNER.png" alt="Winner banner" class="winner-img">
+      <div id="winnerText" class="winner-text">PLAYER 1 - PLAYER 2</div>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- FAB Kiri Bawah: Save & History -->
+  <div class="fab-left" id="fabLeft">
+    <button class="fab-btn" id="btnSaveMatch">💾 Save Match</button>
+    <button class="fab-btn" id="btnHistoryMatch">📜 History Match</button>
+  </div>
+
+
+  <!-- Popup Match History -->
+  <div id="historyOverlay" aria-hidden="true">
+    <div class="history-panel" role="dialog" aria-label="Match History">
+      <div class="history-bg"></div>
+
+      <div class="history-title">MATCH HISTORY</div>
+      <div class="history-head">
+        <div class="time">DURASI</div>
+        <div class="players">PERTANDINGAN</div>
+        <div class="pts">POIN</div>
+      </div>
+      <div class="history-content" id="historyContent">
+        <div class="history-empty">Belum ada match yang disimpan.</div>
+      </div>
+      <div class="history-actions"><button class="history-clear" id="historyClear">Clear History</button><button class="history-close" id="historyClose">OK</button></div>
+    </div>
+  </div>
+
+</body>
+</html>

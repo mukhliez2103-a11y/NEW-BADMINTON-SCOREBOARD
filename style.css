@@ -1,0 +1,333 @@
+@font-face {
+    font-family: 'AvertaBlack';
+    src: url('AVERTA BLACK.TTF') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'ImpactCustom';
+    src: url('IMPACT.TTF') format('truetype');
+    font-display: swap;
+}
+:root{--voffset:0px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:#fff;overflow:hidden}
+.bg{position:fixed;inset:0;background:#0a0f3b url('BACKGROUND-01.png') center/cover no-repeat fixed;z-index:-1}
+
+/* Header */
+.header-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:24px}
+.logo{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.titles{margin:auto;text-align:center;line-height:1}
+#titleText{margin:0;font-size:72px;font-weight:800;text-transform:uppercase;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+#subtitleText{margin:6px 0 0 0;font-size:40px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+
+/* Board layout */
+.board{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;justify-items:center;align-items:start;column-gap:var(--gap,80px);row-gap:0;padding:0 24px;margin:0 auto;position:relative;width:100%;transform:translateY(var(--voffset))}
+.score-card{position:relative;width:min(616px,46.2vw);aspect-ratio:3/4;display:block}
+.board-img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;pointer-events:none}
+
+/* Labels without box (transparent) positioned like the mockup */
+.label{position:absolute;left:50%;transform:translateX(-50%);color:#fff;font-weight:900;text-transform:uppercase;text-align:center;
+  text-shadow:0 3px 10px rgba(0,0,0,.45);-webkit-text-stroke:1.2px rgba(0,0,0,.35); letter-spacing:1px;}
+.label.team{top:4.3%;font-size:min(24px,2.2vw)}
+.label.players{top:11.2%;font-size:min(22px,2.0vw);letter-spacing:1.5px}
+
+/* Score centered perfectly */
+.score{
+    font-size: min(345px, 26.25vw);
+    font-family: 'ImpactCustom', sans-serif;
+    position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);
+  background:transparent;border:none;color:#fff;font-weight:900;line-height:1;cursor:pointer;
+  text-shadow:0 6px 22px rgba(0,0,0,.55)font-family:'ImpactCustom', sans-serif;
+    font-family: 'ImpactCustom', sans-serif;
+}
+.score:active{transform:translate(-50%,-50%) scale(.98)}
+
+.btn-settings{position:fixed;top:16px;right:16px;border:none;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:18px;background:rgba(255,255,255,.15);color:#fff;backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.panel{position:fixed;top:0;right:0;height:100%;width:360px;background:rgba(10,14,60,.85);color:#fff;box-shadow:-8px 0 24px rgba(0,0,0,.3);padding:16px;transform:translateX(0);transition:.25s ease;overflow:auto;backdrop-filter:blur(8px)}
+.panel.hidden{transform:translateX(110%)}
+.panel-header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;padding-bottom:8px;margin-bottom:8px}
+.close{background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer}
+.group{border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;margin:12px 0}
+.group>label{display:block;font-weight:700;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:8px 0}
+.row>label{flex:1;opacity:.9}
+.row>span{width:64px;text-align:right;opacity:.9}
+input[type="text"]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.15);color:#fff}
+input[type="number"]{padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.15);color:#fff}
+.btn{background:#ffffff;color:#0a0e3c;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.btn.outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+@media(max-width:900px){.logo{width:72px;height:72px}}
+
+/* Minus (-1) button under score */
+.minus{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom: 16%; /* sit above the silver base */
+  width:min(120px,10vw);
+  height:min(70px,6vw);
+  border:none;
+  background: transparent url("BOX -1.png") center/contain no-repeat;
+  color:#fff;
+  font-weight:900;
+  font-size:min(28px,2.4vw);
+  line-height:1;
+  cursor:pointer;
+  text-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.minus:active{ transform:translateX(-50%) scale(.98); }
+
+
+/* Keep score using Impact */
+.score {
+    font-family: 'ImpactCustom', sans-serif !important;
+}
+
+
+/* === svb: Serve Overlay (non-destructive) === */
+.svb-overlay{position:absolute; left:0; top:0; width:0; height:0; pointer-events:none; z-index:9;}
+.svb-center{position:absolute; display:flex; align-items:flex-start; justify-content:center; pointer-events:auto;}
+.svb-center{ gap: var(--svb-gap, 60px); transform: translateY(var(--svb-voffset, 0px)); }
+.svb-col{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+.svb-label{ color:#fff; font-weight:900; text-transform:uppercase; letter-spacing:1.2px;
+  font-size:min(28px,2.2vw); text-shadow:0 3px 12px rgba(0,0,0,.55); }
+.svb-box{ position:relative; width: var(--svb-width, 130px); aspect-ratio:5/6; background:transparent; border:0; cursor:pointer; }
+.svb-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.svb-state{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:900; font-size:clamp(28px,3.2vw,56px); text-shadow:0 4px 14px rgba(0,0,0,.55); }
+
+
+
+/* === Dual Settings Add-on (FINAL) — bottom-right buttons + branding filter === */
+.fab-settings {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 10px;
+  z-index: 10060;
+}
+.fab-settings .fab-btn {
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+}
+
+/* Branding filter aktif hanya saat <html> punya class .branding-mode */
+.branding-mode .settings-root .group,
+.branding-mode .settings-root .row,
+.branding-mode .settings-root .setting-group,
+.branding-mode .settings-root .setting-item { display: none; }
+.branding-mode .settings-root .brandable-group { display: block; }
+
+
+/* Hide Branding groups when Scoreboard overlay is active */
+.scoreboard-mode .settings-root .brandable-group { display: none; }
+
+/* hide top-right settings button */
+#btnSettings, .btn-settings { display: none !important; pointer-events: none !important; }
+
+.save-buttons{margin-top:12px;text-align:center}
+
+
+/* ensure save buttons bottom & hide FAB when settings open */
+.save-buttons { margin-top: 16px; text-align: center; }
+.settings-open .fab-settings { display: none !important; }
+
+
+/* ==== FAB visibility: hide only while interacting with settings panel ==== */
+/* Keep FAB visible even if panel is open */
+.settings-open .fab-settings{ display: inline-flex !important; }
+/* Hide FAB only when pointer/focus interacting within the panel */
+.settings-interact .fab-settings{ display: none !important; }
+
+
+/* --- FAB posisi vertical stack (Option 1) --- */
+#fabScore, #fabBrand {
+  position: fixed;
+  right: 18px;
+  z-index: 10000;
+}
+#fabScore { bottom: 70px; }  /* Scoreboard on top */
+#fabBrand { bottom: 18px; }  /* Branding below */
+
+/* Keep FAB visible while settings open; hide only during interaction */
+.settings-open .fab-settings{ display: inline-flex !important; }
+.settings-interact .fab-settings{ display: none !important; }
+
+
+/* === FAB: ukuran seragam (lebar & tinggi sama) === */
+#fabScore, #fabBrand{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:160px;      /* lebar konsisten */
+  height:44px;          /* tinggi konsisten */
+  padding:0 16px;       /* padding horizontal */
+  border-radius:9999px;
+  font-size:14px;
+  line-height:1;
+  box-sizing:border-box;
+}
+
+
+/* Winner popup */
+.winner{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:12000;}
+.winner.hidden{display:none;}
+.winner-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);}
+.winner-box{position:relative; width:min(90vw, 1100px);}
+.winner-img{width:100%; height:auto; display:block;}
+.winner-text{position:absolute; left:50%; top:55%; transform:translate(-50%,-50%);
+  font-family: inherit; font-weight:800; color:#fff; font-size: clamp(24px, 4.8vw, 72px); letter-spacing:.5px; white-space:nowrap;}
+
+.winner-text {
+  font-size: 28px;
+}
+
+
+/* ensure winner stacking */
+.winner-box{ position: relative; }
+.winner-img{ position: relative; z-index: 1; }
+
+/* Winner Close Button — styled */
+.winner-close{
+  position:absolute;
+  left:50%;
+  bottom:-60px;                 /* adjust vertical position here */
+  transform:translateX(-50%);  /* stay perfectly centered */
+  padding:10px 20px;           /* button size */
+  font-size:30px;              /* text size */
+  line-height:1;
+  border:none;
+  border-radius:16px;          /* rounder corners */
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  font-weight:800;
+  letter-spacing:.3px;
+  backdrop-filter:blur(2px);
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+  cursor:pointer;
+  z-index:3;
+  transition:transform .15s ease, background .15s ease;
+}
+.winner-close:hover{ background:rgba(255,255,255,.28); transform:translateX(-50%) scale(1.03); }
+
+
+/* ensure winner name visible */
+.winner-text{
+  position:absolute;
+  left:50%;
+  top:60%;
+  transform:translate(-50%,-50%);
+  color:#fff;
+  font-weight:800;
+  letter-spacing:.5px;
+  text-align:center;
+  white-space:nowrap;
+  z-index:2;
+  font-size:clamp(24px,4.2vw,60px);
+}
+
+
+/* Confetti canvas above winner overlay */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 13000; /* winner overlay was ~12000 */
+}
+
+/* Confetti toggle row (non-intrusive) */
+.confetti-setting { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+.confetti-setting label { cursor: pointer; }
+
+
+/* Cross-device export/import row */
+.xdevice-setting { margin-top: 8px; display: flex; gap: 8px; justify-content: center; }
+#settingsImportFile { display: none; } /* hidden file input */
+
+
+/* === Add-on: FAB kiri bawah (Save/History) === */
+.fab-left{position:fixed;left:24px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:12000}
+.fab-left .fab-btn{background:rgba(36,40,71,.9);color:#fff;border:none;border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .08s ease,background .2s ease}
+.fab-left .fab-btn:hover{transform:translateY(-1px);background:rgba(50,56,92,.95)}
+
+/* === Add-on: Popup Match History dgn MATCH HISTORY.png === */
+#historyOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:13000}
+#historyOverlay.show{display:flex}
+.history-panel{
+  --hist-btn-width: 160px;
+  --hist-btn-height: 44px;
+  --hist-btn-font: 18px;
+  --hist-btn-gap: 16px;
+  --hist-btn-bottom: 5.8%;position:relative;width:min(880px,92vw);aspect-ratio:879/768;display:grid;place-items:center}
+.history-bg{position:absolute;inset:0;background:url('MATCH HISTORY.png') center/contain no-repeat}
+.history-content{position:absolute;top:15%;bottom:10%;left:10%;right:10%;overflow:auto;color:#fff;font-weight:800;text-align:center}
+.history-content .time{font-size:clamp(16px,2.2vw,22px);margin-bottom:8px}
+.history-content .line{font-size:clamp(18px,2.6vw,26px)}
+.history-content .pts{font-size:clamp(16px,2.2vw,20px);margin:8px 0 16px;opacity:.95}
+.history-empty{opacity:.9;font-size:clamp(16px,2.4vw,22px)}
+.history-close,
+.history-clear{
+  position: static;
+  min-width: var(--hist-btn-width, 160px);
+  height: var(--hist-btn-height, 44px);
+  padding: 0 18px;
+  border: none;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: var(--hist-btn-font, 18px);
+  line-height: 1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  cursor:pointer;
+}
+
+.history-close{ background:rgba(36,40,71,.95); color:#fff; }
+.history-clear{ background:rgba(171,44,44,.95); color:#fff; }
+
+/* === Add-on: Confetti canvas === */
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:12500;display:none}
+#confettiCanvas.show{display:block}
+
+/* align history buttons bottom-center */
+.history-actions{
+  position:absolute;
+  left:50%;
+  bottom: var(--hist-btn-bottom, 5.8%);
+  transform: translateX(-50%);
+  display:flex;
+  gap: var(--hist-btn-gap, 16px);
+  z-index:2;
+}
+/* make buttons share the same look without absolute positions */
+.history-close,
+.history-clear{
+  position: static;
+  min-width: var(--hist-btn-width, 160px);
+  height: var(--hist-btn-height, 44px);
+  padding: 0 18px;
+  border: none;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: var(--hist-btn-font, 18px);
+  line-height: 1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  cursor:pointer;
+}
+
+.history-close{ background:rgba(36,40,71,.95); color:#fff; }
+.history-clear{ background:rgba(171,44,44,.95); color:#fff; }

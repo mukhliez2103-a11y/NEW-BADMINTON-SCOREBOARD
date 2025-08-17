@@ -1,0 +1,118 @@
+
+/* === Match History Addon (non-destructive) ==============================
+   Semua styling ada di file ini agar tidak mengganggu style.css milikmu.
+   Kamu bisa mengatur jarak/ukuran lewat CSS variables di bawah.
+=========================================================================*/
+:root{
+  --mh-panel-width: min(64vw, 880px);
+  --mh-panel-min-height: 62vh;
+  --mh-content-pad-top: 42px;       /* Jarak konten dari bagian atas panel */
+  --mh-content-side-pad: 36px;      /* Padding kiri/kanan konten */
+  --mh-actions-gap: 18px;           /* Jarak antar tombol aksi */
+  --mh-btn-pad: 12px 22px;          /* Padding tombol */
+  --mh-btn-radius: 14px;            /* Rounded tombol */
+  --mh-title-font: clamp(14px, 2.1vw, 32px);
+  --mh-sub-font: clamp(12px, 1.8vw, 22px);
+  --mh-z: 99999;
+}
+
+/* FAB stack (Save/History) – kiri bawah */
+.mh-fab-stack{
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: var(--mh-z);
+}
+.mh-fab{
+  background: rgba(40,50,80,0.85);
+  color: #fff;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  transition: transform .08s ease, opacity .2s ease;
+  display:flex;align-items:center;gap:10px;
+}
+.mh-fab:hover{ transform: translateY(-1px); }
+
+/* Overlay */
+.mh-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,20,0.45);
+  backdrop-filter: blur(3px);
+  display: none;
+  place-items: center;
+  z-index: var(--mh-z);
+}
+.mh-overlay.show{ display: grid; }
+
+/* Panel menggunakan background image asset MATCH HISTORY.png */
+.mh-panel{
+  width: var(--mh-panel-width);
+  min-height: var(--mh-panel-min-height);
+  background: no-repeat center/contain url('MATCH HISTORY.png');
+  position: relative;
+  display:flex;
+  justify-content:center;
+}
+/* Area konten yang dapat di-scroll */
+.mh-body{
+  position: absolute;
+  top: var(--mh-content-pad-top);
+  left: var(--mh-content-side-pad);
+  right: var(--mh-content-side-pad);
+  bottom: 92px; /* beri ruang untuk tombol bawah */
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap: 22px;
+}
+
+/* Item history */
+.mh-item{
+  text-align:center;
+  color:#fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.35);
+  font-weight: 800;
+}
+.mh-item .mh-time{
+  font-size: var(--mh-title-font);
+  margin-bottom: 6px;
+}
+.mh-item .mh-line{
+  font-size: var(--mh-title-font);
+}
+.mh-item .mh-sub{
+  font-size: var(--mh-sub-font);
+  margin-top: 8px;
+}
+
+/* Actions */
+.mh-actions{
+  position: absolute;
+  left:0; right:0;
+  bottom: 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: var(--mh-actions-gap);
+}
+.mh-btn{
+  background: #2b3a8a;
+  color:#fff;
+  border:0;
+  border-radius: var(--mh-btn-radius);
+  padding: var(--mh-btn-pad);
+  font-weight:900;
+  cursor:pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.mh-btn--danger{ background: #cc3b3b; }
+.mh-btn:active{ transform: translateY(1px); }

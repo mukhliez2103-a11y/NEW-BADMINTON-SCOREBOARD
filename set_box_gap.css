@@ -1,0 +1,13 @@
+/* set_box_gap.css — control jarak label "SET" ke box */
+/* UBAH NILAI DI BAWAH INI UNTUK MENGATUR JARAK */
+:root{
+  --setbox-gap: 62px;   /* contoh: 2px (lebih mepet), 6px (lebih jauh) */
+}
+
+/* (opsional) kalau mau spesifik hanya untuk komponen SET */
+.setb-center{
+  /* set variable di scope komponen */
+  --setbox-gap: var(--setbox-gap);
+  /* jika belum pakai JS replacement, paksa override: */
+  /* gap: var(--setbox-gap) !important; */
+}

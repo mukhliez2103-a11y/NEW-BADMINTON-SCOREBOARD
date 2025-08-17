@@ -1,0 +1,29 @@
+
+/* dual_settings_addon.css — minimal, non-destructive */
+.fab-settings {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 10px;
+  z-index: 10060;
+}
+.fab-settings .fab-btn {
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+}
+
+/* Filter only when Branding mode is active. Do NOT move/hide anything by default. */
+.branding-mode .settings-root .group,
+.branding-mode .settings-root .row,
+.branding-mode .settings-root .setting-group,
+.branding-mode .settings-root .setting-item { display: none; }
+
+.branding-mode .settings-root .brandable-group { display: block; }
